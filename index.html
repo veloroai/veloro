@@ -34,6 +34,7 @@
   <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
 
+
   <script>
     tailwind.config = {
       theme: {
@@ -104,43 +105,51 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #f0f0f0 0%, #b0b0b0 100%);
-      color: #080808;
-      font-weight: 700;
-      padding: 13px 30px;
-      border-radius: 10px;
-      transition: all 0.2s ease;
-      display: inline-block;
-      text-decoration: none;
-      font-size: 14px;
-      border: none;
-      cursor: pointer;
-      font-family: 'Space Grotesk', sans-serif;
-      letter-spacing: 0.01em;
-      box-shadow: 0 0 20px rgba(240,240,240,0.2);
+      position:relative;isolation:isolate;overflow:hidden;
+      background:linear-gradient(115deg,#f3f3f3 0%,#bdbdbd 48%,#ededed 100%);
+      background-size:180% 100%;background-position:0% 50%;color:#080808;
+      font-weight:700;padding:13px 30px;border-radius:10px;
+      transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s ease,background-position .45s ease,color .3s ease;
+      display:inline-block;text-decoration:none;font-size:14px;
+      border:1px solid rgba(255,255,255,.35);cursor:pointer;
+      font-family:'Space Grotesk',sans-serif;letter-spacing:.01em;
+      box-shadow:0 4px 18px rgba(230,230,230,.12),inset 0 1px rgba(255,255,255,.65);
+    }
+    .btn-primary::before {
+      content:"";position:absolute;z-index:-1;inset:0;
+      background:linear-gradient(110deg,transparent 15%,rgba(255,255,255,.78) 48%,transparent 78%);
+      transform:translateX(-130%);transition:transform .65s cubic-bezier(.2,.7,.2,1);pointer-events:none;
     }
     .btn-primary:hover {
-      transform: scale(1.03);
-      box-shadow: 0 0 32px rgba(220,220,220,0.3);
+      transform:translateY(-3px);background-position:100% 50%;
+      box-shadow:0 10px 30px rgba(230,230,230,.22),0 0 0 1px rgba(255,255,255,.12),inset 0 1px rgba(255,255,255,.8);
+      color:#050505;
     }
+    .btn-primary:hover::before { transform:translateX(130%); }
+    .btn-primary:active { transform:translateY(-1px) scale(.985); }
+
     .btn-secondary {
-      background: transparent;
-      color: #d0d0d0;
-      font-weight: 500;
-      padding: 13px 30px;
-      border-radius: 10px;
-      border: 1px solid #3a3a3a;
-      transition: all 0.2s ease;
-      display: inline-block;
-      text-decoration: none;
-      font-size: 14px;
-      cursor: pointer;
-      font-family: 'Space Grotesk', sans-serif;
+      position:relative;isolation:isolate;overflow:hidden;
+      background:rgba(255,255,255,.015);color:#d0d0d0;font-weight:500;
+      padding:13px 30px;border-radius:10px;border:1px solid #414141;
+      transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s ease,border-color .32s ease,color .32s ease,background .32s ease;
+      display:inline-block;text-decoration:none;font-size:14px;cursor:pointer;
+      font-family:'Space Grotesk',sans-serif;
+    }
+    .btn-secondary::before {
+      content:"";position:absolute;z-index:-1;inset:0;
+      background:linear-gradient(115deg,rgba(235,235,235,.16),rgba(235,235,235,.055));
+      opacity:0;transition:opacity .32s ease;pointer-events:none;
     }
     .btn-secondary:hover {
-      border-color: #666;
-      color: #f0f0f0;
-      transform: scale(1.03);
+      border-color:rgba(225,225,225,.72);color:#fff;background:rgba(220,220,220,.075);
+      transform:translateY(-3px);box-shadow:0 9px 25px rgba(220,220,220,.10),inset 0 1px rgba(255,255,255,.12);
+    }
+    .btn-secondary:hover::before { opacity:1; }
+    .btn-primary:active,.btn-secondary:active { transform:translateY(-1px) scale(.985); }
+    .btn-primary:focus-visible,.btn-secondary:focus-visible { outline:2px solid #dedede;outline-offset:4px; }
+    @media (prefers-reduced-motion:reduce) {
+      .btn-primary,.btn-secondary,.btn-primary::before,.btn-secondary::before { transition:none!important; }
     }
 
     .v-card {
@@ -423,6 +432,65 @@
     #seo-fallback p { color: #aaa; line-height: 1.7; margin-bottom: 14px; }
     #seo-fallback h2 { font-size: 1.3rem; margin: 28px 0 10px; font-family: 'Space Grotesk', sans-serif; }
 
+    /* ── 16:9 recorded demo video ── */
+    .demo-video-frame {
+      width:100%;
+      aspect-ratio:16 / 9;
+      overflow:hidden;
+      border-radius:10px;
+      background:#050505;
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .demo-video-frame video {
+      display:block;
+      width:100%;
+      height:100%;
+      aspect-ratio:16 / 9;
+      object-fit:contain;
+      background:#050505;
+    }
+
+    /* ── Veloro animated voice orb ── */
+    .sara-orb-stage { width: min(270px, 72vw); aspect-ratio:1; margin:0 auto 8px; position:relative; display:grid; place-items:center; isolation:isolate; }
+    .sara-orb-halo { position:absolute; inset:2%; border-radius:50%; border:1px solid rgba(210,210,210,.18); box-shadow:0 0 35px rgba(190,190,190,.08),inset 0 0 30px rgba(190,190,190,.035); animation:sara-halo 4s ease-in-out infinite; }
+    .sara-orb-halo::before,.sara-orb-halo::after { content:""; position:absolute; inset:-9%; border-radius:50%; border:1px solid rgba(190,190,190,.075); }
+    .sara-orb-halo::after { inset:-17%; border-color:rgba(190,190,190,.035); }
+    .sara-orb { position:relative; width:76%; height:76%; border-radius:50%; overflow:hidden; transform:translateZ(0); background:radial-gradient(circle at 32% 25%,#f0f0f0 0%,#a9a9a9 9%,#555 27%,#242424 52%,#090909 76%); box-shadow:inset -18px -20px 35px rgba(0,0,0,.9),inset 10px 9px 24px rgba(255,255,255,.18),0 0 45px rgba(210,210,210,.17),0 0 100px rgba(170,170,170,.08); animation:sara-orb-float 5s ease-in-out infinite; }
+    .sara-orb::before { content:""; position:absolute; inset:-35%; border-radius:42%; background:conic-gradient(from 0deg,transparent 0 12%,rgba(255,255,255,.2) 18%,transparent 27% 43%,rgba(220,220,220,.12) 51%,transparent 61% 78%,rgba(255,255,255,.16) 86%,transparent 95%); filter:blur(7px); animation:sara-orb-spin 9s linear infinite; }
+    .sara-orb::after { content:""; position:absolute; inset:0; border-radius:50%; background:radial-gradient(ellipse at 29% 23%,rgba(255,255,255,.22),transparent 24%),radial-gradient(ellipse at 70% 76%,rgba(0,0,0,.78),transparent 53%),linear-gradient(130deg,transparent 25%,rgba(255,255,255,.07) 48%,transparent 65%); }
+    .sara-orb-core { position:absolute; inset:17%; border-radius:50%; background:conic-gradient(from 40deg,rgba(255,255,255,.03),rgba(230,230,230,.2),rgba(20,20,20,.7),rgba(200,200,200,.12),rgba(255,255,255,.03)); filter:blur(10px); animation:sara-orb-spin 14s linear infinite reverse; }
+    .sara-orb-button { position:absolute; z-index:3; width:58px;height:58px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.22);background:rgba(8,8,8,.88);color:#eee;box-shadow:0 5px 24px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.12);backdrop-filter:blur(10px);cursor:pointer;transition:transform .2s ease,background .2s ease; }
+    .sara-orb-button:hover { transform:scale(1.08); background:rgba(30,30,30,.95); }
+    .sara-orb-button:disabled { cursor:wait; opacity:.65; }
+    .sara-orb-button svg { width:22px;height:22px; }
+    .sara-orb-stage[data-active="true"] .sara-orb { box-shadow:inset -18px -20px 35px rgba(0,0,0,.9),inset 10px 9px 24px rgba(255,255,255,.2),0 0 55px rgba(225,225,225,.28),0 0 120px rgba(190,190,190,.14); }
+    .sara-orb-stage[data-active="true"] .sara-orb-halo { animation:sara-halo 1.6s ease-in-out infinite; }
+    .sara-orb-stage[data-active="true"] .sara-orb-core { animation-duration:5s; }
+    @keyframes sara-orb-spin { to { transform:rotate(360deg); } }
+    @keyframes sara-orb-float { 0%,100% { transform:translateY(0) scale(1); } 50% { transform:translateY(-5px) scale(1.015); } }
+    @keyframes sara-halo { 0%,100% { transform:scale(.98);opacity:.65; } 50% { transform:scale(1.035);opacity:1; } }
+    @media (prefers-reduced-motion:reduce) { .sara-orb,.sara-orb::before,.sara-orb-core,.sara-orb-halo { animation:none!important; } }
+    /* ── Sara live voice demo ── */
+    .sara-demo-card { position:relative; overflow:hidden; background:radial-gradient(ellipse at 50% 0%,rgba(210,210,210,.055),transparent 58%),rgba(12,12,12,.82); }
+    .sara-avatar { width:76px;height:76px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;background:linear-gradient(145deg,#292929,#101010);border:1px solid #414141;box-shadow:0 0 42px rgba(210,210,210,.09),inset 0 1px rgba(255,255,255,.12); }
+    .sara-avatar span { font-family:'Fraunces',serif;font-size:38px;font-style:italic;color:#e4e4e4; }
+    .sara-avatar i { position:absolute;inset:-6px;border:1px solid rgba(210,210,210,.12);border-radius:50%; }
+    .sara-wave { height:58px;display:flex;align-items:center;justify-content:center;gap:4px;margin:26px auto 12px;max-width:360px; }
+    .sara-wave span { display:block;width:3px;height:8px;border-radius:8px;background:linear-gradient(to top,#777,#e0e0e0);opacity:.55;transform:scaleY(.65); }
+    .sara-wave[data-active="true"] span { animation:sara-wave 850ms ease-in-out infinite alternate;animation-delay:calc(var(--bar-index) * -37ms);opacity:.9; }
+    @keyframes sara-wave { 0%{transform:scaleY(.35)} 100%{transform:scaleY(var(--wave-height,2.8))} }
+    .sara-status { display:flex;align-items:center;justify-content:center;gap:9px;color:#aaa;font-size:13px;min-height:22px; }
+    .sara-status-dot { width:7px;height:7px;border-radius:50%;background:#555; }
+    .sara-status-dot.active { background:#d8d8d8;box-shadow:0 0 12px rgba(220,220,220,.65);animation:sara-pulse 1.5s ease-in-out infinite; }
+    .sara-status-dot.has-error { background:#b77b7b; }
+    @keyframes sara-pulse { 50%{opacity:.45;box-shadow:0 0 3px rgba(220,220,220,.2)} }
+    .sara-start-btn,.sara-end-btn { display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:210px;min-height:48px; }
+    .sara-end-btn { border-color:#555;color:#ddd; }
+    .sara-start-btn:disabled,.sara-end-btn:disabled { opacity:.55;cursor:not-allowed;transform:none; }
+    .sara-error { color:#c58d8d;font-size:12px;line-height:1.6;max-width:480px;margin:18px auto 0; }
+    .sara-privacy-note { color:#666;font-size:11px;line-height:1.6;margin-top:20px; }
+    @media (prefers-reduced-motion: reduce) { .sara-wave[data-active="true"] span,.sara-status-dot.active { animation:none; } }
+
     /* ── Responsive overrides ── */
     @media (max-width: 480px) {
       .bg-logo-scene { width: min(280px, 86vw); height: min(280px, 86vw); }
@@ -465,7 +533,82 @@
       .stat-number { font-size: 1.8rem; }
     }
     img, video, iframe, svg { max-width: 100%; height: auto; }
-  </style>
+  
+    /* Stronger premium button hover states */
+    a.btn-primary:hover, button.btn-primary:hover, .btn-primary:hover {
+      background:linear-gradient(120deg,#181818 0%,#383838 48%,#111 100%) !important;
+      background-size:200% 100% !important;
+      background-position:100% 50% !important;
+      color:#fff !important;
+      border:1px solid rgba(255,255,255,.82) !important;
+      transform:translateY(-5px) scale(1.055) !important;
+      box-shadow:0 14px 38px rgba(220,220,220,.24),0 0 0 1px rgba(255,255,255,.2),0 0 34px rgba(210,210,210,.2),inset 0 1px rgba(255,255,255,.18) !important;
+      filter:brightness(1.18);
+    }
+    a.btn-primary:active, button.btn-primary:active, .btn-primary:active {
+      transform:translateY(-1px) scale(.985) !important;
+    }
+    a.btn-secondary:hover, button.btn-secondary:hover, .btn-secondary:hover {
+      background:linear-gradient(120deg,#e8e8e8 0%,#aaa 52%,#f5f5f5 100%) !important;
+      color:#080808 !important;
+      border-color:#fff !important;
+      transform:translateY(-5px) scale(1.055) !important;
+      box-shadow:0 14px 34px rgba(220,220,220,.2),0 0 0 1px rgba(255,255,255,.24),0 0 28px rgba(220,220,220,.16),inset 0 1px rgba(255,255,255,.8) !important;
+    }
+    a.btn-secondary:active, button.btn-secondary:active, .btn-secondary:active {
+      transform:translateY(-1px) scale(.985) !important;
+    }
+    a.btn-primary,button.btn-primary,a.btn-secondary,button.btn-secondary {
+      will-change:transform,background,box-shadow;
+      transition:transform .38s cubic-bezier(.16,1,.3,1),background .38s ease,color .3s ease,border-color .3s ease,box-shadow .38s ease,filter .3s ease !important;
+    }
+    @media (prefers-reduced-motion:reduce) {
+      a.btn-primary,button.btn-primary,a.btn-secondary,button.btn-secondary {
+        transition:none !important;
+      }
+    }
+
+    /* ── Primary buttons: animated silver glow border (no overlay layer) ── */
+    .btn-primary {
+      position:relative;
+      z-index:0;
+      border:1px solid transparent;
+      background-image:
+        linear-gradient(115deg,#f3f3f3 0%,#bdbdbd 48%,#ededed 100%),
+        linear-gradient(90deg,#666,#d8d8d8,#fff,#929292,#e8e8e8,#666);
+      background-origin:border-box;
+      background-clip:padding-box,border-box;
+      background-size:100% 100%,400% 100%;
+      background-position:0 0,0% 50%;
+      transition:transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s ease,background-position 5s linear;
+    }
+    .btn-primary::before { content:none!important; }
+    .btn-primary:hover {
+      transform:translateY(-3px);
+      background-position:0 0,400% 50%;
+      box-shadow:0 0 0 1px rgba(235,235,235,.35),0 0 13px rgba(220,220,220,.28),0 0 28px rgba(190,190,190,.18),0 9px 24px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.75);
+    }
+
+    /* Secondary buttons keep their separate silver hover halo */
+    .btn-secondary {
+      position:relative;
+      isolation:isolate;
+      transition:transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s ease,border-color .38s ease,background .38s ease,color .38s ease;
+    }
+    .btn-secondary::before,.btn-secondary::after { content:none!important; }
+    .btn-secondary:hover {
+      transform:translateY(-4px) scale(1.035);
+      color:#fff;
+      border-color:rgba(235,235,235,.9);
+      background:rgba(220,220,220,.075);
+      box-shadow:0 0 0 1px rgba(235,235,235,.3),0 0 16px rgba(220,220,220,.28),0 0 38px rgba(205,205,205,.18),0 10px 28px rgba(0,0,0,.4);
+    }
+    .btn-primary:active,.btn-secondary:active { transform:translateY(-1px) scale(.985); }
+    .btn-primary:focus-visible,.btn-secondary:focus-visible { outline:2px solid #dedede;outline-offset:4px; }
+    @media (prefers-reduced-motion:reduce) {
+      .btn-primary,.btn-secondary { transition:none!important;animation:none!important; }
+    }
+</style>
 </head>
 
 <script type="application/ld+json">
@@ -646,6 +789,12 @@
       <p><a href="https://cal.com/veloroai">Book a free demo</a> or email <a href="mailto:veloro@veloroai.agency">veloro@veloroai.agency</a>.</p>
     </div>
   </div>
+
+  <script type="module">
+    // Load Retell outside Babel so native browser ESM imports are not rewritten to require().
+    window.retellClientModulePromise = import('https://esm.sh/retell-client-js-sdk@3.0.4?bundle&target=es2022')
+      .then((module) => module.RetellClient);
+  </script>
 
   <script type="text/babel">
     const { useState, useEffect, useRef } = React;
@@ -903,42 +1052,201 @@ useEffect(() => {
       );
     }
 
+    function LiveDemoSection() {
+      const ref = useScrollAnim();
+      const [status, setStatus] = useState('idle');
+      const [error, setError] = useState('');
+      const [isEnding, setIsEnding] = useState(false);
+      const callRef = useRef(null);
+
+      // Add the Retell Public API Key here after creating one in the Retell dashboard.
+      // Restrict that key to veloroai.agency and your approved test domains.
+      const RETELL_PUBLIC_KEY = 'public_key_52b27476ec30f4b528402';
+      const RETELL_AGENT_ID = 'agent_5551e413b3f418b514adac18f4';
+
+      const startCall = async () => {
+        setError('');
+
+        if (!RETELL_PUBLIC_KEY || RETELL_PUBLIC_KEY.includes('PASTE_')) {
+          setError('The live demo is not configured yet. Please add the Retell Public API Key.');
+          setStatus('error');
+          return;
+        }
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          setError('Your browser does not support microphone access. Please use an up-to-date browser over HTTPS.');
+          setStatus('error');
+          return;
+        }
+
+        setStatus('connecting');
+        try {
+          const RetellClient = await window.retellClientModulePromise;
+          if (typeof RetellClient !== 'function') throw new Error('Retell SDK failed to load. Please refresh and try again.');
+          const client = new RetellClient({ key: RETELL_PUBLIC_KEY });
+          const call = client.createWebCall({
+            agent_id: RETELL_AGENT_ID,
+            hooks: {
+              onStatus: (nextStatus) => {
+                if (nextStatus === 'live') setStatus('live');
+                else if (nextStatus === 'connecting' || nextStatus === 'starting') setStatus('connecting');
+                else if (nextStatus === 'ended') {
+                  setStatus('ended');
+                  callRef.current = null;
+                  setIsEnding(false);
+                }
+              },
+              onEnd: () => {
+                setStatus('ended');
+                callRef.current = null;
+                setIsEnding(false);
+              },
+              onError: (err) => {
+                console.error('Retell web call error:', err);
+                setError(err?.message || 'The call could not connect. Please check microphone permission and try again.');
+                setStatus('error');
+                callRef.current = null;
+                setIsEnding(false);
+              }
+            }
+          });
+          callRef.current = call;
+        } catch (err) {
+          console.error('Unable to start Retell call:', err);
+          setError(err?.message || 'Unable to start the voice demo. Please allow microphone access and try again.');
+          setStatus('error');
+          callRef.current = null;
+          setIsEnding(false);
+        }
+      };
+
+      const endCall = async () => {
+        const call = callRef.current;
+        if (!call) {
+          setStatus('ended');
+          return;
+        }
+        setIsEnding(true);
+        try {
+          await call.end();
+        } catch (err) {
+          console.error('Unable to end Retell call:', err);
+        } finally {
+          callRef.current = null;
+          setStatus('ended');
+          setIsEnding(false);
+        }
+      };
+
+      const isActive = status === 'connecting' || status === 'live';
+      const statusLabel = status === 'connecting' ? 'Connecting to Sara…'
+        : status === 'live' ? 'Connected · Speak naturally'
+        : status === 'error' ? 'Connection issue'
+        : status === 'ended' ? 'Call ended'
+        : 'Ready when you are';
+
+      return (
+        <section ref={ref} id="demo" className="section-py" style={{padding:'72px 16px',borderTop:'1px solid rgba(255,255,255,0.045)'}}>
+          <div style={{maxWidth:760,margin:'0 auto'}}>
+            <div style={{textAlign:'center',marginBottom:38}}>
+              <span className="fade-in section-label">Try the Live Demo</span>
+              <h2 className="fade-in font-display glow-heading" style={{fontSize:'clamp(1.7rem,5vw,3rem)',fontWeight:700,color:'#e8e8e8',letterSpacing:'-0.025em',marginTop:16,lineHeight:1.1}}>
+                Meet Sara, Your <span className="gradient-text">AI Receptionist</span>
+              </h2>
+              <p className="fade-in" style={{color:'#999',fontSize:14,lineHeight:1.8,maxWidth:560,margin:'18px auto 0'}}>
+                Have a real-time conversation with Sara. Ask a question, try booking an appointment, or see how she handles a patient call.
+              </p>
+            </div>
+
+            <div className="fade-in v-card sara-demo-card" style={{padding:'clamp(26px,5vw,46px) 22px',textAlign:'center'}}>
+              <div className="sara-orb-stage" data-active={isActive} aria-label="Sara animated voice assistant">
+                <div className="sara-orb-halo" aria-hidden="true"></div>
+                <div className="sara-orb" aria-hidden="true"><div className="sara-orb-core"></div></div>
+                <button type="button" className="sara-orb-button" onClick={isActive ? endCall : startCall} disabled={status === 'connecting' || isEnding} aria-label={isActive ? 'End conversation' : 'Start conversation'}>
+                  {status === 'connecting' ? (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 3a9 9 0 1 0 9 9"/></svg>
+                  ) : isActive ? (
+                    <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+                  ) : (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg>
+                  )}
+                </button>
+              </div>
+              <div className="sara-demo-copy" style={{marginTop:48}}>
+              <p style={{fontFamily:"'Space Grotesk',sans-serif",fontSize:18,fontWeight:600,color:'#e5e5e5',marginTop:4}}>Sara</p>
+              <p style={{fontSize:12,color:'#777',marginTop:5}}>Virtual Receptionist · Bright Smile Dental Clinic</p>
+
+              <div className="sara-status" role="status" aria-live="polite">
+                <span className={`sara-status-dot ${isActive ? 'active' : ''} ${status === 'error' ? 'has-error' : ''}`}></span>
+                {statusLabel}
+              </div>
+
+              <p style={{color:'#777',fontSize:12,marginTop:18}}> {status === 'connecting' ? 'Connecting…' : isActive ? 'Tap the orb to end the call' : 'Tap the orb to talk'} </p>
+
+              {error && <p className="sara-error" role="alert">{error}</p>}
+              <p className="sara-privacy-note">Your browser will ask for microphone permission when you start.</p>
+              </div>
+            </div>
+            <p className="fade-in" style={{textAlign:'center',color:'#777',fontSize:12,lineHeight:1.7,marginTop:18}}>
+              This is a live AI demo. Please avoid sharing real patient or sensitive medical information.
+            </p>
+          </div>
+        </section>
+      );
+    }
+
+
     function DemoSection() {
       const videoRef = useRef(null);
       const [isPlaying, setIsPlaying] = useState(false);
       const ref = useScrollAnim();
+
       const toggleVideo = () => {
         if (!videoRef.current) return;
-        if (videoRef.current.paused) { videoRef.current.play(); setIsPlaying(true); }
-        else { videoRef.current.pause(); setIsPlaying(false); }
+        if (videoRef.current.paused) {
+          videoRef.current.play();
+          setIsPlaying(true);
+        } else {
+          videoRef.current.pause();
+          setIsPlaying(false);
+        }
       };
+
       return (
-        <section ref={ref} id="demo" className="section-py" style={{padding:'64px 16px',borderTop:'1px solid rgba(255,255,255,0.045)'}}>
-          <div style={{maxWidth:680,margin:'0 auto'}}>
-            <div style={{textAlign:'center',marginBottom:40}}>
-              <span className="fade-in section-label">Live Demo</span>
-              <h2 className="fade-in font-display glow-heading" style={{fontSize:'clamp(1.6rem,5vw,3rem)',fontWeight:700,color:'#e8e8e8',letterSpacing:'-0.025em',marginTop:16,lineHeight:1.1}}>
-                Hear a Real <span className="gradient-text">Booking</span> Happen
+        <section ref={ref} id="video-demo" className="section-py" style={{padding:'72px 16px',borderTop:'1px solid rgba(255,255,255,0.045)'}}>
+          <div style={{maxWidth:900,margin:'0 auto'}}>
+            <div style={{textAlign:'center',marginBottom:38}}>
+              <span className="fade-in section-label">Watch the Demo</span>
+              <h2 className="fade-in font-display glow-heading" style={{fontSize:'clamp(1.7rem,5vw,3rem)',fontWeight:700,color:'#e8e8e8',letterSpacing:'-0.025em',marginTop:16,lineHeight:1.1}}>
+                Hear a Real <span className="gradient-text">Booking Happen</span>
               </h2>
+              <p className="fade-in" style={{color:'#999',fontSize:14,lineHeight:1.8,maxWidth:560,margin:'18px auto 0'}}>
+                Watch how the AI receptionist handles a patient conversation from start to finish.
+              </p>
             </div>
-            <div className="fade-in v-card demo-card-inner" style={{padding:'32px 20px',textAlign:'center'}}>
-              <div className="play-btn" style={{marginBottom:20}} onClick={toggleVideo}>
-                {isPlaying
-                  ? <svg width="26" height="26" viewBox="0 0 24 24" fill="#080808"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-                  : <svg width="26" height="26" viewBox="0 0 24 24" fill="#080808"><polygon points="6 3 20 12 6 21 6 3"/></svg>}
-              </div>
-              <div style={{borderRadius:10,overflow:'hidden',border:'1px solid #1e1e1e',marginBottom:20}}>
-                <video ref={videoRef} controls preload="none" style={{width:'100%',height:'500px',display:'block'}} poster="thumbnail.png"
-                  onPlay={()=>setIsPlaying(true)} onPause={()=>setIsPlaying(false)} onEnded={()=>setIsPlaying(false)}>
+
+            <div className="fade-in v-card demo-card-inner" style={{padding:'clamp(20px,4vw,34px)',textAlign:'center'}}>
+              <div className="demo-video-frame">
+                <video
+                  ref={videoRef}
+                  controls
+                  preload="metadata"
+                  playsInline
+                  onPlay={()=>setIsPlaying(true)}
+                  onPause={()=>setIsPlaying(false)}
+                  onEnded={()=>setIsPlaying(false)}
+                >
                   <source src="demovideo.mp4" type="video/mp4"/>
+                  Your browser does not support the video element.
                 </video>
               </div>
-              <a href="https://cal.com/veloroai" target="_blank" rel="noopener noreferrer" className="btn-primary">Book a Free Demo</a>
+              <a href="https://cal.com/veloroai" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{marginTop:24}}>Book a Free Demo</a>
             </div>
           </div>
         </section>
       );
     }
+
 
     function UseCases() {
       const ref = useScrollAnim();
@@ -1277,6 +1585,7 @@ useEffect(() => {
           <PainPoints/>
           <Services/>
           <HowItWorks/>
+          <LiveDemoSection/>
           <DemoSection/>
           <UseCases/>
           <Comparison/>
